@@ -1,6 +1,6 @@
-# Contributing to RufusAdvanced
+# Contributing to rufusForMac
 
-Thanks for helping! RufusAdvanced writes directly to disks, so we hold contributions to a high standard of care.
+Thanks for helping! rufusForMac writes directly to disks, so we hold contributions to a high standard of care.
 Please read these rules before opening a pull request.
 
 ## Ground rules

@@ -14,7 +14,7 @@ struct PermissionsSheet: View {
                     .symbolRenderingMode(.hierarchical)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(manager.problems.isEmpty ? "Ready to go" : "A few permissions need your attention").font(.title3.weight(.semibold))
-                    Text("RufusAdvanced checks what it needs from macOS every time it starts. This list updates when you come back from System Settings.")
+                    Text("rufusForMac checks what it needs from macOS every time it starts. This list updates when you come back from System Settings.")
                         .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
             }

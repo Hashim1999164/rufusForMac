@@ -63,7 +63,7 @@ struct SimpleHeader: View {
         HStack(spacing: 12) {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 40, height: 40)
             VStack(alignment: .leading, spacing: 1) {
-                Text("RufusAdvanced").font(.title3.weight(.semibold))
+                Text("rufusForMac").font(.title3.weight(.semibold))
                 Text("Bootable USB drives for macOS, Windows and Linux").font(.caption).foregroundStyle(.secondary)
             }
             Spacer()

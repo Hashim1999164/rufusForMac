@@ -72,8 +72,8 @@ final class PrivilegedRunner: @unchecked Sendable {
         if needsAdmin {
             let command = ([helper] + args).map(shellQuote).joined(separator: " ") + " > \(shellQuote(outputPath)) 2>&1 &"
             let reason = spec.operation == .installMacPackage
-                ? "RufusAdvanced needs administrator rights to install the macOS installer in Applications."
-                : "RufusAdvanced needs administrator rights to write to the drive \(spec.diskMediaName) (\(spec.disk))."
+                ? "rufusForMac needs administrator rights to install the macOS installer in Applications."
+                : "rufusForMac needs administrator rights to write to the drive \(spec.diskMediaName) (\(spec.disk))."
             let script = "do shell script \"\(appleScriptEscape(command))\" with administrator privileges with prompt \"\(reason)\""
             let osa = Process()
             osa.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")

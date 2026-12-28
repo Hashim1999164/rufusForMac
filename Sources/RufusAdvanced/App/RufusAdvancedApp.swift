@@ -8,7 +8,7 @@ struct RufusAdvancedApp: App {
     @StateObject private var model = AppModel()
 
     var body: some Scene {
-        WindowGroup("RufusAdvanced", id: "main") {
+        WindowGroup("rufusForMac", id: "main") {
             MainView()
                 .environmentObject(model)
                 .onAppear {
@@ -20,7 +20,7 @@ struct RufusAdvancedApp: App {
         .windowResizability(.contentSize)
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("About RufusAdvanced") { delegate.showAbout() }
+                Button("About rufusForMac") { delegate.showAbout() }
                 Button("Permissions…") { model.permissions.refresh(); model.permissions.showSheet = true }
             }
             CommandGroup(replacing: .newItem) {
@@ -37,7 +37,7 @@ struct RufusAdvancedApp: App {
                     .disabled(model.image == nil)
             }
             CommandGroup(after: .help) {
-                Button("RufusAdvanced on GitHub") { NSWorkspace.shared.open(URL(string: "https://github.com/\(AppModel.repository)")!) }
+                Button("rufusForMac on GitHub") { NSWorkspace.shared.open(URL(string: "https://github.com/\(AppModel.repository)")!) }
             }
         }
 
@@ -79,7 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func showAbout() {
         if aboutWindow == nil {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 460), styleMask: [.titled, .closable], backing: .buffered, defer: false)
-            w.title = "About RufusAdvanced"
+            w.title = "About rufusForMac"
             w.contentView = NSHostingView(rootView: AboutView())
             w.isReleasedWhenClosed = false
             w.center()

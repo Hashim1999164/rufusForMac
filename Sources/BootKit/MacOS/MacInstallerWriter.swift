@@ -218,8 +218,8 @@ public enum MacInstallerWriter {
                     macOS didn't let createinstallmedia write to the USB drive ("IA app name cookie write failed", \
                     "The bless of the installer disk failed"). This is macOS privacy protection, not a problem with the drive.
 
-                    To fix it: open System Settings › Privacy & Security › Full Disk Access, turn on RufusAdvanced \
-                    (use + to add it from Applications if it isn't listed), quit and reopen RufusAdvanced, then try again.
+                    To fix it: open System Settings › Privacy & Security › Full Disk Access, turn on rufusForMac \
+                    (use + to add it from Applications if it isn't listed), quit and reopen rufusForMac, then try again.
                     """)
             }
             throw BootKitError.commandFailed(tool, code, output)

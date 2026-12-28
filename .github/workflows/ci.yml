@@ -33,6 +33,6 @@ jobs:
       - name: Upload app
         uses: actions/upload-artifact@v7
         with:
-          name: RufusAdvanced-${{ github.sha }}
+          name: rufusForMac-${{ github.sha }}
           path: dist/*.zip
           retention-days: 14

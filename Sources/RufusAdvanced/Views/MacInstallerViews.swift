@@ -238,7 +238,7 @@ struct MacPackageTip: View {
                     }
                     .disabled(model.macInstallers.phase.isBusy || model.isBusy)
                     Button("Open in Installer") { model.macInstallers.openInInstaller(image.path) }
-                        .help("Install it with Apple's Installer; RufusAdvanced picks the result up automatically")
+                        .help("Install it with Apple's Installer; rufusForMac picks the result up automatically")
                 }
                 .controlSize(.small)
             }

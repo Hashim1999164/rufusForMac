@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-29
+
+### Changed
+- The project and Mac app are now named **rufusForMac**.
+- README and release notes spell out the main points: built-in NTFS, Simple mode, a downloader for macOS,
+  Windows, and Linux, flashing all three, and the real Rufus drive and format options in Advanced mode.
+
 ## [1.2.2] - 2026-10-19
 
 ### Fixed

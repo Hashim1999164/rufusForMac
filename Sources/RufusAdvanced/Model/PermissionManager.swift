@@ -62,12 +62,12 @@ final class PermissionManager: ObservableObject {
         let bundle = AppLocation.bundlePath
         let inApplications = bundle.map { $0.hasPrefix("/Applications/") || $0.hasPrefix(NSHomeDirectory() + "/Applications/") } ?? false
         if AppLocation.isTranslocated || AppLocation.isProtectedLocation {
-            list.append(Item(id: "location", title: "Run RufusAdvanced from Applications",
-                             detail: "It is running from \(AppLocation.isTranslocated ? "a quarantined download location" : ((bundle ?? "?") as NSString).deletingLastPathComponent). macOS doesn't reliably give drive and folder access to apps there. Quit, move RufusAdvanced.app to Applications and open it from there.",
+            list.append(Item(id: "location", title: "Run rufusForMac from Applications",
+                             detail: "It is running from \(AppLocation.isTranslocated ? "a quarantined download location" : ((bundle ?? "?") as NSString).deletingLastPathComponent). macOS doesn't reliably give drive and folder access to apps there. Quit, move rufusForMac.app to Applications and open it from there.",
                              symbol: "folder.badge.questionmark", status: .missing, actions: [.revealApp]))
         } else {
             list.append(Item(id: "location", title: "Installed in Applications",
-                             detail: inApplications ? "RufusAdvanced runs from \(((bundle ?? "") as NSString).deletingLastPathComponent)." : "RufusAdvanced runs from a regular folder.",
+                             detail: inApplications ? "rufusForMac runs from \(((bundle ?? "") as NSString).deletingLastPathComponent)." : "rufusForMac runs from a regular folder.",
                              symbol: "checkmark.app", status: inApplications ? .ok : .recommended, actions: inApplications ? [] : [.revealApp]))
         }
 
@@ -82,7 +82,7 @@ final class PermissionManager: ObservableObject {
         let fda = Privacy.hasFullDiskAccess()
         list.append(Item(id: "fda", title: "Full Disk Access",
                          detail: fda == true ? "Granted. macOS installers can write to the USB drive and read files in Downloads, Desktop and Documents."
-                            : "Needed to create macOS installers (createinstallmedia otherwise fails with “The bless of the installer disk failed”) and to read images in protected folders. Turn on RufusAdvanced in the list (use + to add it from Applications), then reopen the app.",
+                            : "Needed to create macOS installers (createinstallmedia otherwise fails with “The bless of the installer disk failed”) and to read images in protected folders. Turn on rufusForMac in the list (use + to add it from Applications), then reopen the app.",
                          symbol: "lock.shield", status: fda == true ? .ok : (fda == false ? .missing : .unknown),
                          actions: fda == true ? [] : [.openURL(Privacy.fullDiskAccessSettingsURL, "Open Full Disk Access")]))
 
@@ -91,8 +91,8 @@ final class PermissionManager: ObservableObject {
         if fda != true, Privacy.isProtectedLocation(folder + "/x") {
             let state = checkedDownloads ? Self.canAccess(folder) : nil
             list.append(Item(id: "downloads", title: "Access to the download folder",
-                             detail: state == true ? "RufusAdvanced can save and read downloads in \(folder)."
-                                : state == false ? "macOS blocked access to \(folder). Allow RufusAdvanced under Files and Folders (Downloads Folder), or choose another download folder in Settings."
+                             detail: state == true ? "rufusForMac can save and read downloads in \(folder)."
+                                : state == false ? "macOS blocked access to \(folder). Allow rufusForMac under Files and Folders (Downloads Folder), or choose another download folder in Settings."
                                 : "Downloads are saved in \(folder). macOS asks once for permission to use it.",
                              symbol: "arrow.down.circle", status: state == true ? .ok : (state == false ? .missing : .unknown),
                              actions: state == false ? [.openURL(Self.filesAndFoldersURL, "Open Files and Folders")] : (state == nil ? [.requestDownloads] : [])))

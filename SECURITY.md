@@ -1,6 +1,6 @@
 # Security Policy
 
-RufusAdvanced runs a helper with administrator privileges to write to disks, so we take security seriously.
+rufusForMac runs a helper with administrator privileges to write to disks, so we take security seriously.
 
 ## Supported versions
 
@@ -9,7 +9,7 @@ Only the latest release receives security fixes.
 ## Reporting a vulnerability
 
 Please **do not** open a public issue. Report privately through
-[GitHub Security Advisories](https://github.com/Hashim1999164/RufusAdvanced/security/advisories/new).
+[GitHub Security Advisories](https://github.com/Hashim1999164/rufusForMac/security/advisories/new).
 
 Include a description, the affected version, reproduction steps and the potential impact. You will get an answer
 within 7 days. Please give us a reasonable time to fix the issue before any public disclosure.

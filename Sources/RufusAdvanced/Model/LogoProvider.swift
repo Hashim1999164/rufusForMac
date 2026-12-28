@@ -119,7 +119,7 @@ final class LogoProvider: ObservableObject {
     nonisolated static func fetch(commonsFile: String) async -> Data? {
         for url in thumbnailURLs(commonsFile) {
             var req = URLRequest(url: url, timeoutInterval: 20)
-            req.setValue("RufusAdvanced/\(BootKit.version) (https://github.com/Hashim1999164/RufusAdvanced)", forHTTPHeaderField: "User-Agent")
+            req.setValue("rufusForMac/\(BootKit.version) (https://github.com/Hashim1999164/rufusForMac)", forHTTPHeaderField: "User-Agent")
             if let (data, resp) = try? await URLSession.shared.data(for: req),
                (resp as? HTTPURLResponse)?.statusCode == 200, !data.isEmpty {
                 return data

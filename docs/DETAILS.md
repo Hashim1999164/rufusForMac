@@ -1,10 +1,10 @@
-# RufusAdvanced — full details
+# rufusForMac: full details
 
 Everything the [README](../README.md) leaves out: the complete feature list, every option, the command line tool,
 optional extras, building from source and technical answers. How it works inside: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-> **Not affiliated with Rufus.** RufusAdvanced is an independent, GPLv3 project inspired by — and partially
-> derived from — [Rufus](https://rufus.ie) by Pete Batard. All credit for the original design, boot records and
+> **Not affiliated with Rufus.** rufusForMac is an independent, GPLv3 project inspired by, and partially
+> derived from, [Rufus](https://rufus.ie) by Pete Batard. All credit for the original design, boot records and
 > techniques goes to the Rufus project and the projects listed under [Credits](#credits).
 
 ## Features
@@ -60,12 +60,12 @@ command line tool as `rufusadv`. Update with `brew upgrade --cask rufusadvanced`
 
 ### Manual
 
-1. Download `RufusAdvanced-x.y.z-macOS.dmg` from the [latest release](https://github.com/Hashim1999164/RufusAdvanced/releases/latest).
-2. Drag **RufusAdvanced** to *Applications*.
+1. Download `rufusForMac-x.y.z-macOS.dmg` from the [latest release](https://github.com/Hashim1999164/rufusForMac/releases/latest).
+2. Drag **rufusForMac** to *Applications*.
 3. The app is ad-hoc signed (not notarized). If macOS refuses to open it, go to **System Settings › Privacy & Security**
    and click **Open Anyway** (on macOS 13–14, right-click the app → **Open** also works), or run:
    ```bash
-   xattr -dr com.apple.quarantine /Applications/RufusAdvanced.app
+   xattr -dr com.apple.quarantine /Applications/rufusForMac.app
    ```
 
 Requirements: macOS 13 Ventura or later, Apple silicon or Intel.
@@ -74,7 +74,7 @@ Requirements: macOS 13 Ventura or later, Apple silicon or Intel.
 
 1. **Plug in** a USB drive or SD card — it is selected automatically.
 2. **Select** an ISO / image / macOS installer (or drop it on the window), or click **Download** to fetch one.
-   RufusAdvanced scans it and picks the best settings for you, just like Rufus.
+   rufusForMac scans it and picks the best settings for you, just like Rufus.
 3. Press **START**, confirm, enter your password. Done.
 
 Advanced options stay folded away until you need them (*Advanced drive properties*, *Advanced format options*).
@@ -84,11 +84,11 @@ Advanced options stay folded away until you need them (*Advanced drive propertie
 The disk engine ships as a CLI inside the app bundle:
 
 ```bash
-/Applications/RufusAdvanced.app/Contents/MacOS/rufusadv-helper help
+/Applications/rufusForMac.app/Contents/MacOS/rufusadv-helper help
 ```
 
 ```bash
-sudo /Applications/RufusAdvanced.app/Contents/MacOS/rufusadv-helper write --image ~/Downloads/ubuntu.iso --device disk4 --mode iso --persistence 4096
+sudo /Applications/rufusForMac.app/Contents/MacOS/rufusadv-helper write --image ~/Downloads/ubuntu.iso --device disk4 --mode iso --persistence 4096
 ```
 
 ## Optional tools
@@ -106,36 +106,36 @@ Everything works out of the box — including NTFS, which is built in. These Hom
 ## Building from source
 
 ```bash
-git clone https://github.com/Hashim1999164/RufusAdvanced.git
-cd RufusAdvanced
+git clone https://github.com/Hashim1999164/rufusForMac.git
+cd rufusForMac
 swift build                 # debug build
 scripts/test.sh             # unit + end-to-end tests (uses disk images, no root needed)
-scripts/build-app.sh        # universal RufusAdvanced.app + .dmg + .zip in ./dist
+scripts/build-app.sh        # universal rufusForMac.app + .dmg + .zip in ./dist
 ```
 
 Only the Xcode Command Line Tools are required. See [docs/ARCHITECTURE.md](ARCHITECTURE.md) for how it works.
 
 ## Technical FAQ
 
-**Why does it ask for my password?** macOS only lets an administrator open a USB drive for raw writing. RufusAdvanced
+**Why does it ask for my password?** macOS only lets an administrator open a USB drive for raw writing. rufusForMac
 asks once per operation through Apple's `authopen` (the same mechanism as balenaEtcher and Raspberry Pi Imager), so no
 Full Disk Access is needed.
 
-**"Could not open /dev/rdiskN: Operation not permitted"?** Move RufusAdvanced.app to **/Applications** and open it from
+**"Could not open /dev/rdiskN: Operation not permitted"?** Move rufusForMac.app to **/Applications** and open it from
 there (apps started from Desktop, Documents, Downloads or a disk image can't reliably get drive access), then click
-START and enter your password. If it still fails, enable RufusAdvanced in System Settings › Privacy & Security › Full
+START and enter your password. If it still fails, enable rufusForMac in System Settings › Privacy & Security › Full
 Disk Access. Turn on **Verbose** in the log pane at the bottom of the window to see every step; logs are also saved in
 `~/Library/Logs/RufusAdvanced/`.
 
 **Windows: NTFS or FAT32?** When install.wim is larger than 4 GB (the FAT32 file limit, true for most current ISOs),
-RufusAdvanced uses NTFS + UEFI:NTFS like Rufus: it boots on UEFI PCs (the UEFI:NTFS loader is Secure Boot signed; a few
+rufusForMac uses NTFS + UEFI:NTFS like Rufus: it boots on UEFI PCs (the UEFI:NTFS loader is Secure Boot signed; a few
 PCs still need Secure Boot disabled) and on BIOS PCs. FAT32 with a split install.wim (needs `brew install wimlib`)
 boots everywhere, including Macs and the strictest Secure Boot setups.
 
-**Do I need macFUSE for NTFS?** No. RufusAdvanced embeds the ntfs-3g library and writes NTFS directly.
+**Do I need macFUSE for NTFS?** No. rufusForMac embeds the ntfs-3g library and writes NTFS directly.
 
 **macOS: how do I get an installer?** Click **Download › macOS…**, then **Get Installer** next to the version you want.
-RufusAdvanced downloads it from Apple, installs it into Applications (you'll be asked for your password), verifies it and
+rufusForMac downloads it from Apple, installs it into Applications (you'll be asked for your password), verifies it and
 selects it. Already have a downloaded `InstallAssistant.pkg`? Drop it on the window and click **Install to Applications**.
 
 **Linux: ISO or DD mode?** DD mode is the most faithful for ISOHybrid images. ISO mode keeps the drive usable as storage

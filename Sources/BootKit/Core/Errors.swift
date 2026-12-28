@@ -64,7 +64,7 @@ extension BootKitError {
     public static func fileAccess(_ path: String, _ e: Int32, target: Bool) -> BootKitError {
         guard e == EPERM || e == EACCES else { return .openFailed(path, e) }
         let where_ = target ? "Removable Volumes" : "the folder that holds the image (Downloads, Desktop or Documents)"
-        return .generic("macOS blocked access to \(path) (\(String(cString: strerror(e)))). Open System Settings › Privacy & Security › Files and Folders, allow RufusAdvanced to access \(where_), then try again. Granting Full Disk Access to RufusAdvanced also fixes this.")
+        return .generic("macOS blocked access to \(path) (\(String(cString: strerror(e)))). Open System Settings › Privacy & Security › Files and Folders, allow rufusForMac to access \(where_), then try again. Granting Full Disk Access to rufusForMac also fixes this.")
     }
 
     /// Plain-language explanation plus what to do about EPERM / EACCES on a disk device.
@@ -75,9 +75,9 @@ extension BootKitError {
             steps.append(warning)
         }
         steps.append("Click START again and enter your Mac password in the dialog that asks to write to the drive (an administrator account is required).")
-        steps.append("If it still fails: System Settings › Privacy & Security › Full Disk Access › enable RufusAdvanced (use + to add it from /Applications), then quit and reopen the app.")
+        steps.append("If it still fails: System Settings › Privacy & Security › Full Disk Access › enable rufusForMac (use + to add it from /Applications), then quit and reopen the app.")
         steps.append("Make sure no other app (Disk Utility, Finder copy, antivirus) is using the drive.")
-        var text = "macOS did not allow RufusAdvanced to write to the drive (\(path): \(reason))."
+        var text = "macOS did not allow rufusForMac to write to the drive (\(path): \(reason))."
         text += "\n" + steps.enumerated().map { "\($0.offset + 1). \($0.element)" }.joined(separator: "\n")
         if !detail.isEmpty { text += "\nDetails: \(detail)" }
         return text
@@ -114,7 +114,7 @@ public enum AppLocation {
     public static var warning: String? {
         guard isProtectedLocation, let p = bundlePath else { return nil }
         let folder = isTranslocated ? "a quarantined download location" : (p as NSString).deletingLastPathComponent
-        return "RufusAdvanced is running from \(folder). Quit it, move RufusAdvanced.app to the Applications folder, and open it from there (apps run from Desktop, Documents, Downloads or a disk image can't reliably get permission to write to drives)."
+        return "rufusForMac is running from \(folder). Quit it, move rufusForMac.app to the Applications folder, and open it from there (apps run from Desktop, Documents, Downloads or a disk image can't reliably get permission to write to drives)."
     }
 }
 

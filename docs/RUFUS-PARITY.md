@@ -1,11 +1,11 @@
 # Rufus feature parity
 
-How every option of Rufus 4.15 maps to RufusAdvanced on macOS.
+How every option of Rufus 4.15 maps to rufusForMac on macOS.
 ✅ = supported · 🟡 = supported with an optional tool or with limits · ❌ = not available on macOS (reason given).
 
 ## Drive properties
 
-| Rufus option | RufusAdvanced |
+| Rufus option | rufusForMac |
 |---|---|
 | Device list (USB flash drives, card readers) | ✅ live hot-plug updates; built-in SD readers included |
 | List USB Hard Drives | ✅ *Advanced drive properties* |
@@ -25,7 +25,7 @@ How every option of Rufus 4.15 maps to RufusAdvanced on macOS.
 
 ## Format options
 
-| Rufus option | RufusAdvanced |
+| Rufus option | rufusForMac |
 |---|---|
 | Volume label (with Rufus label sanitizing) | ✅ |
 | FAT / FAT32 / exFAT / UDF | ✅ built in |
@@ -41,7 +41,7 @@ How every option of Rufus 4.15 maps to RufusAdvanced on macOS.
 
 ## Images
 
-| Rufus feature | RufusAdvanced |
+| Rufus feature | rufusForMac |
 |---|---|
 | ISO mode / DD mode selection for ISOHybrid images | ✅ |
 | Compressed images (.gz .xz .bz2 .zst .zip .lzma .7z) | ✅ (.zst/.lzma/.7z need Homebrew tools) |
@@ -58,7 +58,7 @@ How every option of Rufus 4.15 maps to RufusAdvanced on macOS.
 
 ## Windows User Experience dialog
 
-| Rufus option | RufusAdvanced |
+| Rufus option | rufusForMac |
 |---|---|
 | Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0 | ✅ (answer file; plus appraiserres.dll and 24H2 setup wrapper for upgrades) |
 | Remove requirement for an online Microsoft account | ✅ |
@@ -75,7 +75,7 @@ How every option of Rufus 4.15 maps to RufusAdvanced on macOS.
 
 ## Other
 
-| Rufus feature | RufusAdvanced |
+| Rufus feature | rufusForMac |
 |---|---|
 | Download ISO (Fido: Windows 11/10, UEFI Shell) | ✅ native port, catalog auto-updated from upstream Fido |
 | macOS installer downloads | ✅ (extra) Apple catalog + legacy direct links; one-click *Get Installer* (download → install into Applications → verify → use) |

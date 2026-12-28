@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build RufusAdvanced.app (universal arm64 + x86_64), then package it as .dmg and .zip.
+# Build rufusForMac.app (universal arm64 + x86_64), then package it as .dmg and .zip.
 #
 #   scripts/build-app.sh            # release build into ./dist
 #   ARCHS="arm64" scripts/build-app.sh   # single architecture (faster)
@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APP_NAME="RufusAdvanced"
+APP_NAME="rufusForMac"
 BUNDLE_ID="io.github.hashim1999164.rufusadvanced"
 VERSION="$(grep -E 'static let version' Sources/BootKit/Jobs/JobRunner.swift | sed -E 's/.*"(.*)".*/\1/')"
 BUILD_NUMBER="${BUILD_NUMBER:-$(git rev-list --count HEAD 2>/dev/null || echo 1)}"
@@ -54,7 +54,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
-  <key>NSHumanReadableCopyright</key><string>Copyright © 2026 RufusAdvanced contributors. GPLv3. Not affiliated with the Rufus project.</string>
+  <key>NSHumanReadableCopyright</key><string>Copyright © 2026 rufusForMac contributors. GPLv3. Not affiliated with the Rufus project.</string>
   <key>CFBundleDocumentTypes</key>
   <array>
     <dict>

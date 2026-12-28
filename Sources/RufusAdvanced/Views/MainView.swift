@@ -404,7 +404,7 @@ struct ImageOptions: View {
                     }
                     if Privacy.hasFullDiskAccess() == false {
                         HStack(alignment: .top, spacing: 6) {
-                            InfoLine(text: "Recommended: give RufusAdvanced Full Disk Access so createinstallmedia can write to the USB drive.",
+                            InfoLine(text: "Recommended: give rufusForMac Full Disk Access so createinstallmedia can write to the USB drive.",
                                      systemImage: "lock.shield", color: .orange)
                             Button("Open Settings") { NSWorkspace.shared.open(Privacy.fullDiskAccessSettingsURL) }.controlSize(.small)
                         }
@@ -633,7 +633,7 @@ struct UpdateBanner: View {
     var body: some View {
         HStack {
             Image(systemName: "sparkles")
-            Text("RufusAdvanced \(version) is available.")
+            Text("rufusForMac \(version) is available.")
             Spacer()
             Link("Download", destination: URL(string: "https://github.com/\(AppModel.repository)/releases/latest")!)
         }

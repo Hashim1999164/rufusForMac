@@ -8,7 +8,7 @@ public enum MediaExtras {
     public static func writeAutorun(root: String, label: String) {
         let inf = (root as NSString).appendingPathComponent("autorun.inf")
         if FileManager.default.fileExists(atPath: inf) { return }
-        let text = "; Created by RufusAdvanced\r\n[autorun]\r\nicon  = autorun.ico\r\nlabel = \(label)\r\n"
+        let text = "; Created by rufusForMac\r\n[autorun]\r\nicon  = autorun.ico\r\nlabel = \(label)\r\n"
         try? text.write(toFile: inf, atomically: false, encoding: .utf8)
         if let ico = try? BootResources.data("icons/autorun.ico") {
             try? ico.write(to: URL(fileURLWithPath: (root as NSString).appendingPathComponent("autorun.ico")))
@@ -20,7 +20,7 @@ public enum MediaExtras {
     /// autorun.inf + icon on an NTFS volume (written through the embedded ntfs-3g).
     public static func writeAutorun(to vol: NTFSVolume, label: String) {
         guard vol.kind("/autorun.inf") == 0 else { return }
-        let text = "; Created by RufusAdvanced\r\n[autorun]\r\nicon  = autorun.ico\r\nlabel = \(label)\r\n"
+        let text = "; Created by rufusForMac\r\n[autorun]\r\nicon  = autorun.ico\r\nlabel = \(label)\r\n"
         do {
             try vol.writeData("/autorun.inf", Data(text.utf8))
             if let ico = try? BootResources.data("icons/autorun.ico") { try vol.writeData("/autorun.ico", ico) }

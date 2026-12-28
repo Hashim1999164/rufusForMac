@@ -272,14 +272,14 @@ struct AboutView: View {
     var body: some View {
         VStack(spacing: 12) {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96)
-            Text("RufusAdvanced").font(.title.weight(.semibold))
+            Text("rufusForMac").font(.title.weight(.semibold))
             Text("Version \(BootKit.version)").foregroundStyle(.secondary)
             Text("Create bootable USB drives for macOS, Windows and Linux on your Mac.").multilineTextAlignment(.center)
             Divider()
             ScrollView {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Credits").font(.headline)
-                    Text("• Inspired by and partially derived from Rufus by Pete Batard (GPLv3) — https://rufus.ie. RufusAdvanced is an independent project and is not affiliated with or endorsed by the Rufus project.")
+                    Text("• Inspired by and partially derived from Rufus by Pete Batard (GPLv3). https://rufus.ie. rufusForMac is an independent project and is not affiliated with or endorsed by the Rufus project.")
                     Text("• Boot records from ms-sys (GPLv2+). Syslinux by H. Peter Anvin et al. (GPLv2+). GRUB 2 (GPLv3+). FreeDOS (GPLv2).")
                     Text("• UEFI:NTFS by Pete Batard (GPLv2+), with ntfs-3g and EfiFs drivers. uefi-md5sum by Pete Batard (GPLv2+).")
                     Text("• Windows ISO download method from Fido by Pete Batard (GPLv3).")

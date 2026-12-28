@@ -17,7 +17,7 @@ public final class DiskAuthorization: @unchecked Sendable {
     private let lock = NSLock()
 
     /// Text shown in the authorization dialog.
-    public var prompt = "RufusAdvanced needs your permission to write to the selected drive."
+    public var prompt = "rufusForMac needs your permission to write to the selected drive."
 
     private init() {}
 

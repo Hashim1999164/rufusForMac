@@ -536,7 +536,7 @@ final class AppModel: ObservableObject {
 
     // MARK: - Updates
 
-    static let repository = "Hashim1999164/RufusAdvanced"
+    static let repository = "Hashim1999164/rufusForMac"
 
     func checkForUpdates(force: Bool = false) {
         guard settings.checkForUpdates || force else { return }
@@ -551,7 +551,7 @@ final class AppModel: ObservableObject {
             let latest = tag.trimmingCharacters(in: CharacterSet(charactersIn: "vV"))
             if latest.compare(BootKit.version, options: .numeric) == .orderedDescending {
                 updateAvailable = latest
-                logNotice("A new version of RufusAdvanced is available: \(latest)")
+                logNotice("A new version of rufusForMac is available: \(latest)")
             } else if force {
                 logInfo("You are running the latest version (\(BootKit.version)).")
             }

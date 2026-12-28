@@ -1,8 +1,8 @@
 # Architecture
 
 ```
-RufusAdvanced.app
-├── Contents/MacOS/RufusAdvanced      SwiftUI app (unprivileged)
+rufusForMac.app
+├── Contents/MacOS/rufusForMac        SwiftUI app (unprivileged)
 ├── Contents/MacOS/rufusadv-helper    disk worker + CLI (runs as you; as root only for macOS installers)
 └── Contents/Resources/BootKit/       boot records, UEFI:NTFS, FreeDOS, Syslinux, GRUB, uefi-md5sum, setup wrappers
 ```
@@ -13,7 +13,7 @@ RufusAdvanced.app
 |---|---|
 | `BootKit` | UI-free engine shared by the app and the helper |
 | `RufusHelper` | `rufusadv-helper`: runs `JobSpec`s, also a standalone CLI |
-| `RufusAdvanced` | SwiftUI app: device list, options, Download Center, logs |
+| `rufusForMac` | SwiftUI app: device list, options, Download Center, logs |
 | `BootKitTests` | swift-testing unit tests and end-to-end tests on attached disk images |
 
 ## How a write works
@@ -96,7 +96,7 @@ user and verifies it. `MacInstallerAssistant` in the app chains download → ins
 
 ## Ports from Rufus
 
-| Rufus | RufusAdvanced |
+| Rufus | rufusForMac |
 |---|---|
 | `drive.c` `CreatePartition()` | `LayoutPlanner` (1 MiB alignment, Rufus extra partitions) |
 | `format.c` `WriteMBR/WriteSBR/WritePBR` | `BootRecords`, `DiskPreparer.mbrCode/pbrCode` |

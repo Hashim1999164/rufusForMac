@@ -9,8 +9,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 VERSION="${1:?usage: scripts/update-cask.sh <version> [tap checkout]}"
 TAP="${2:-../homebrew-tap}"
-DMG="RufusAdvanced-$VERSION-macOS.dmg"
-SUMS_URL="https://github.com/Hashim1999164/RufusAdvanced/releases/download/v$VERSION/SHA256SUMS.txt"
+DMG="rufusForMac-$VERSION-macOS.dmg"
+SUMS_URL="https://github.com/Hashim1999164/rufusForMac/releases/download/v$VERSION/SHA256SUMS.txt"
 
 SHA="$(curl -fsSL "$SUMS_URL" | awk -v f="$DMG" '$2 == f || $2 == "*" f {print $1}')"
 [ -n "$SHA" ] || { echo "No checksum for $DMG in $SUMS_URL" >&2; exit 1; }

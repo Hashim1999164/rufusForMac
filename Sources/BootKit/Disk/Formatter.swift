@@ -143,7 +143,7 @@ public enum Formatter {
             let lower = output.lowercased()
             if lower.contains("operation not permitted") || lower.contains("permission denied") {
                 throw BootKitError.permissionDenied(path: device, errno: lower.contains("permission denied") ? EACCES : EPERM,
-                                                    detail: "\(name) (exit code \(code)) could not open the partition. \(fs.shortName) is created by an external tool that cannot use RufusAdvanced's drive permission: choose FAT32 or exFAT (large install.wim files are split automatically), or give RufusAdvanced Full Disk Access.")
+                                                    detail: "\(name) (exit code \(code)) could not open the partition. \(fs.shortName) is created by an external tool that cannot use rufusForMac's drive permission: choose FAT32 or exFAT (large install.wim files are split automatically), or give rufusForMac Full Disk Access.")
             }
             throw BootKitError.commandFailed(name, code, output)
         }
