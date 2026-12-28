@@ -21,9 +21,12 @@ rm -rf "$DIST" && mkdir -p "$DIST"
 BINS_APP=()
 BINS_HELPER=()
 for arch in $ARCHS; do
-  swift build -c release --arch "$arch" --product RufusAdvanced
-  swift build -c release --arch "$arch" --product rufusadv-helper
-  dir="$(swift build -c release --arch "$arch" --show-bin-path)"
+  # SwiftPM now writes every --arch into the same Products folder, so keep each
+  # architecture in its own scratch path before lipo joins them.
+  scratch=".build/release-$arch"
+  swift build -c release --arch "$arch" --scratch-path "$scratch" --product RufusAdvanced
+  swift build -c release --arch "$arch" --scratch-path "$scratch" --product rufusadv-helper
+  dir="$(swift build -c release --arch "$arch" --scratch-path "$scratch" --show-bin-path)"
   BINS_APP+=("$dir/RufusAdvanced")
   BINS_HELPER+=("$dir/rufusadv-helper")
 done
